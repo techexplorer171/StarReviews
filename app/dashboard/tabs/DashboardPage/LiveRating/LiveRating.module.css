@@ -1,0 +1,185 @@
+
+.card {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-left: 20px;
+    max-width: 720px;
+    padding: 20px 28px 20px 24px;
+    margin-top: 20px;
+
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #3a4452;
+    box-sizing: border-box;
+}
+
+/* LEFT */
+.left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-shrink: 0;
+    min-width: 175px;
+}
+
+.score {
+    font-size: 72px;
+    line-height: 0.95;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: #000000;
+}
+
+
+.stars {
+    display: flex;
+    gap: 2px;
+    margin: 4px 0;
+}
+
+.starWrap {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    line-height: 0;          /* removes extra space under images */
+}
+
+/* Gray background star */
+.starBg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.3;
+    filter: grayscale(1);
+}
+
+/* Clipped yellow star */
+.starFg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    overflow: hidden;        /* this does the partial fill */
+}
+
+.starImage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+}
+
+
+.sub {
+    margin-top: 12px;
+    font-size: 15px;
+    color: #5b6575;
+    white-space: nowrap;
+}
+
+.dot {
+    margin: 0 2px;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    padding: 7px 12px;
+    background: #dbe7ff;
+    color: #1d4ed8;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.pillIcon {
+    font-size: 11px;
+    letter-spacing: -1px;
+}
+
+/* DIVIDER */
+.divider {
+    width: 1px;
+    align-self: stretch;
+    background: #cbd2dc;
+}
+
+/* RIGHT */
+.right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 34px 1fr 28px;
+    align-items: center;
+    gap: 10px;
+}
+
+.rowLabel {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #3f4756;
+}
+
+.rowStar {
+    font-size: 18px;
+}
+
+.track {
+    height: 15px;
+    background: #e2e5ea;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background: #2f7cf6;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+.count {
+    text-align: right;
+    font-size: 18px;
+    color: #5b6575;
+}
+
+/* Tight on small cards / mobile */
+@media (max-width: 520px) {
+    .card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        padding: 18px;
+    }
+    .divider {
+        width: 100%;
+        height: 1px;
+        align-self: auto;
+    }
+    .left {
+        align-items: center;
+        text-align: center;
+    }
+    .score {
+        font-size: 58px;
+    }
+}

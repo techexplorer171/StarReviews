@@ -1,0 +1,211 @@
+.app {
+    container-type: inline-size;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: clamp(16px, 3vw, 32px);
+    box-sizing: border-box;
+    font-family: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #0f1235;
+}
+
+
+
+/* ---------- Header ---------- */
+.Top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: clamp(14px, 2vw, 22px);
+}
+
+.Top_Title {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.Top_Title h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    line-height: 1.05;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+}
+
+.Top_Title h2 {
+    margin: 6px 0 0;
+    font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+    font-weight: 600;
+    color: #2b2f4a;
+}
+
+.TopActions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Stat cards: always 4 in a row on normal widths ---------- */
+.container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(10px, 1.4vw, 18px);
+}
+
+@container (max-width: 760px) {
+    .container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container (max-width: 420px) {
+    .container { grid-template-columns: minmax(0, 1fr); }
+}
+
+.CardBig {
+    container-type: inline-size;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: clamp(10px, 5cqi, 16px) clamp(10px, 5cqi, 16px) clamp(10px, 5cqi, 14px);
+    box-shadow: 0 1px 3px rgba(15, 18, 53, 0.05), 0 6px 18px rgba(15, 18, 53, 0.07);
+    min-width: 0;
+}
+
+.CardHead {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.Icon {
+    height: auto;
+    flex-shrink: 0;
+}
+
+.Label {
+    margin: 0;
+    font-size:17px;
+    font-weight: 600;
+    line-height: 1.15;
+    color: #1b1f3b;
+}
+
+.Con_Card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: -2px;
+}
+
+.Con_Card h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 22cqi, 3.6rem);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: #0f1235;
+}
+
+.Con_Card h3 {
+    margin: 4px 0 0;
+    font-size: clamp(0.8rem, 5.2cqi, 0.98rem);
+    font-weight: 500;
+    line-height: 1.25;
+    color: #1b1f3b;
+}
+
+.Con_Card p {
+    margin: 8px 0 0;
+    font-size: clamp(0.76rem, 4.6cqi, 0.92rem);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.green { color: #1f8a4c; }
+.muted { color: #8a8fa8; }
+
+.pill {
+    background: #e8efff;
+    color: #2a4fd6;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+/* ---------- Footer bar ---------- */
+.FooterBar {
+    margin-top: clamp(14px, 2vw, 22px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    padding: 10px clamp(12px, 1.6vw, 18px);
+    border: 1px solid #d9dce8;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.FooterLeft {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.FooterLeft p {
+    margin: 0;
+    font-size: clamp(0.78rem, 1.1vw, 0.9rem);
+    color: #1b1f3b;
+}
+
+.Dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #22b35e;
+    box-shadow: 0 0 0 4px rgba(34, 179, 94, 0.18);
+    flex-shrink: 0;
+}
+
+.FooterRight {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Buttons ---------- */
+.BtnSecondary,
+.BtnPrimary {
+    font: inherit;
+    font-size: clamp(0.78rem, 1.1vw, 0.9rem);
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 8px clamp(12px, 1.3vw, 16px);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.BtnSecondary {
+    background: #f7f8fb;
+    color: #0f1235;
+    border: 1px solid #c9cddb;
+}
+
+.BtnSecondary:hover { background: #eceef5; }
+
+.BtnPrimary {
+    background: #0b3fd1;
+    color: #ffffff;
+    border: 1px solid #0b3fd1;
+}
+
+.BtnPrimary:hover {
+    background: #0932ac;
+    box-shadow: 0 4px 12px rgba(11, 63, 209, 0.3);
+}
+
+.BtnSecondary:active,
+.BtnPrimary:active { transform: translateY(1px); }

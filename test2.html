@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StarReviews – Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --sky:#16228f;        /* deep cobalt page */
+            --sky-2:#1e2ca8;      /* raised areas */
+            --ink:#f3f5ff;        /* text on sky */
+            --soft:#aab3f5;       /* secondary text on sky */
+            --gold:#ffc933;       /* reviews */
+            --mint:#6ee7b7;       /* clicked / positive */
+            --haze:#6f7de8;       /* opened */
+            --dim:rgba(255,255,255,.16);
+            --paper:#f7f6f2; --paper-ink:#17183a; --paper-soft:#6b6d8a; --paper-line:#e4e2da;
+            --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+            --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+        }
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{background:var(--sky);color:var(--ink);font:400 16px/1.5 var(--body)}
+        a{color:inherit}
+        :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+        .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+        /* top bar */
+        .bar{display:flex;align-items:center;gap:36px;padding:22px 0}
+        .brand{display:flex;align-items:center;gap:10px;font:800 24px var(--display);letter-spacing:-.5px;text-decoration:none}
+        .brand svg{width:26px;height:26px;fill:var(--gold)}
+        .bar nav{display:flex;gap:6px;flex:1}
+        .bar nav a{padding:7px 14px;border-radius:999px;text-decoration:none;color:var(--soft);font-weight:500}
+        .bar nav a:hover{color:var(--ink)}
+        .bar nav a[aria-current]{background:var(--ink);color:var(--sky);font-weight:600}
+        .me{display:flex;align-items:center;gap:12px;font-weight:500}
+        .me .dotbell{position:relative;width:22px;height:22px;color:var(--ink)}
+        .me .dotbell::after{content:"";position:absolute;top:0;right:0;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+        .me .av{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--sky);display:grid;place-items:center;font-weight:700;font-size:13px}
+
+        /* hero */
+        .hero{padding:56px 0 28px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+        .hero h1{font:800 clamp(44px,7.2vw,92px)/.95 var(--display);letter-spacing:-.045em}
+        .hero h1 em{font-style:normal;color:var(--gold)}
+        .hero p{color:var(--soft);max-width:34ch;font-size:18px}
+        .hero p b{color:var(--ink);font-weight:600}
+        .range{justify-self:end;margin-bottom:auto;background:transparent;color:var(--ink);border:1.5px solid var(--soft);border-radius:999px;padding:9px 18px;font:600 15px var(--body);cursor:pointer}
+        .range:hover{border-color:var(--ink)}
+
+        /* dot field */
+        .field-wrap{padding:8px 0 0}
+        .field{width:100%;height:auto;display:block}
+        .field .d{transition:opacity .25s}
+        .field[data-hl] .d{opacity:.12}
+        .field[data-hl="0"] .s0,.field[data-hl="1"] .s0,.field[data-hl="1"] .s1,
+        .field[data-hl="2"] .s0,.field[data-hl="2"] .s1,.field[data-hl="2"] .s2,
+        .field[data-hl="3"] .d{opacity:1}
+        .s0{fill:var(--gold)}.s1{fill:var(--mint)}.s2{fill:var(--haze)}.s3{fill:var(--dim)}
+        @media (prefers-reduced-motion:no-preference){
+            .d{animation:pop .5s cubic-bezier(.2,.8,.3,1.2) backwards;animation-delay:calc(var(--i)*1.1ms)}
+            @keyframes pop{from{opacity:0;transform:scale(.2)}}
+        }
+        .stages{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:18px}
+        .stage{all:unset;cursor:pointer;display:block;padding:14px 18px 14px 0;border-top:3px solid var(--c)}
+        .stage:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+        .stage .n{display:block;font:800 40px/1 var(--display);letter-spacing:-.03em;margin-top:6px}
+        .stage .l{font-weight:600}
+        .stage .p{color:var(--soft);font-size:14px;display:block}
+        .stage[data-s="0"]{--c:var(--gold)}.stage[data-s="1"]{--c:var(--mint)}.stage[data-s="2"]{--c:var(--haze)}.stage[data-s="3"]{--c:var(--dim)}
+        .stage .lose{color:var(--soft);font-size:14px}
+
+        /* second band */
+        .band{display:grid;grid-template-columns:1.5fr 1fr;gap:64px;padding:72px 0 24px}
+        h2{font:700 26px/1.15 var(--display);letter-spacing:-.02em}
+        .sub{color:var(--soft);font-size:15px;margin:4px 0 22px}
+        .chart{width:100%;height:auto;display:block;overflow:visible}
+        .chart text{font:500 12.5px var(--body);fill:var(--soft)}
+
+        .rating{display:flex;align-items:baseline;gap:14px}
+        .rating .big{font:800 96px/.9 var(--display);letter-spacing:-.05em}
+        .rating .st{font-size:22px;letter-spacing:3px;color:var(--gold);position:relative}
+        .rating .st i{font-style:normal;color:var(--dim)}
+        .facts{margin-top:30px;display:grid;gap:0}
+        .fact{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-top:1px solid rgba(255,255,255,.18)}
+        .fact b{font:700 26px var(--display);letter-spacing:-.02em}
+        .fact span{color:var(--soft)}
+        .up{color:var(--mint);font-size:14px;font-weight:600;margin-left:8px}
+
+        .split{display:flex;height:44px;border-radius:999px;overflow:hidden;gap:3px;margin:6px 0 14px}
+        .split div{display:flex;align-items:center;padding-left:16px;font:700 18px var(--display);color:var(--sky)}
+        .legend{display:flex;gap:22px;color:var(--soft);font-size:14px;flex-wrap:wrap}
+        .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+
+        /* activity slip */
+        .slip{background:var(--paper);color:var(--paper-ink);border-radius:6px 6px 0 0;margin-top:56px;padding:34px 38px 40px;
+            -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}
+        .slip header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+        .slip header a{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+        .row{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.1fr 1fr;gap:16px;align-items:center;padding:16px 0;border-top:1px dashed var(--paper-line)}
+        .row.h{border-top:0;color:var(--paper-soft);font-size:13px;font-weight:500;padding:6px 0}
+        .who{display:flex;align-items:center;gap:12px;font:700 19px var(--display);letter-spacing:-.01em}
+        .who span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--body);color:#fff}
+        .ch{color:var(--paper-soft)}
+        .stt{display:flex;align-items:center;gap:8px;font-weight:600}
+        .stt:before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+        .ok{color:#0a8a5a}.wait{color:#b7740a}.no{color:#8b8da6}
+        .stars{color:#e59a06;letter-spacing:2px;white-space:nowrap}.stars i{font-style:normal;color:#d9d6cb}
+        .stars b{color:var(--paper-ink);letter-spacing:0;font-weight:600;margin-left:6px;font-size:14px}
+        .date{color:var(--paper-soft);font-size:14px}
+        .foot{height:56px}
+
+        @media(max-width:900px){
+            .hero,.band{grid-template-columns:1fr;gap:28px}.range{justify-self:start}.bar nav{display:none}.bar{justify-content:space-between}
+            .stages{grid-template-columns:1fr 1fr}
+            .row{grid-template-columns:1fr 1fr;row-gap:6px}.row.h{display:none}.slip{padding:28px 22px 36px}
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="bar">
+        <a class="brand" href="#"><svg viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>StarReviews</a>
+        <nav aria-label="Main">
+            <a href="#">Dashboard</a><a href="#">Requests</a><a href="#" aria-current="page">Analytics</a><a href="#">Customers</a><a href="#">Settings</a>
+        </nav>
+        <div class="me">
+            <svg class="dotbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Notifications"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 003.4 0"/></svg>
+            <div class="av">JD</div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div>
+            <h1><em>214</em> of your 1,256 requests became reviews.</h1>
+        </div>
+        <div>
+            <button class="range" type="button">Last 30 days ▾</button>
+            <p style="margin-top:18px">That's <b>18.7% more</b> than last month. Email brought in the most, 98 reviews.</p>
+        </div>
+    </section>
+
+    <section class="field-wrap" aria-label="Every review request sent, coloured by how far it got">
+        <svg class="field" id="field" viewBox="0 0 1124 740" role="img" aria-label="1,256 dots, one per request: 214 reviewed, 227 clicked only, 439 opened only, 376 unopened"></svg>
+        <div class="stages" id="stages">
+            <button class="stage" data-s="0"><span class="l">Reviewed</span><span class="n">214</span><span class="p">17.0% of sent</span></button>
+            <button class="stage" data-s="1"><span class="l">Clicked</span><span class="n">441</span><span class="p">35.1% of sent</span></button>
+            <button class="stage" data-s="2"><span class="l">Opened</span><span class="n">880</span><span class="p">70.1% of sent</span></button>
+            <button class="stage" data-s="3"><span class="l">Sent</span><span class="n">1,256</span><span class="p">100%</span></button>
+        </div>
+    </section>
+
+    <section class="band">
+        <div>
+            <h2>Reviews per day</h2>
+            <p class="sub">Oct 21 – Nov 17. Daily volume is up more than tenfold.</p>
+            <svg class="chart" viewBox="0 0 620 250" role="img" aria-label="Daily reviews rising from 3 to 51">
+                <defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc933" stop-opacity=".35"/><stop offset="1" stop-color="#ffc933" stop-opacity="0"/></linearGradient></defs>
+                <g stroke="rgba(255,255,255,.14)"><line x1="34" x2="610" y1="10" y2="10"/><line x1="34" x2="610" y1="50" y2="50"/><line x1="34" x2="610" y1="90" y2="90"/><line x1="34" x2="610" y1="130" y2="130"/><line x1="34" x2="610" y1="170" y2="170"/><line x1="34" x2="610" y1="210" y2="210"/></g>
+                <g text-anchor="end"><text x="24" y="14">50</text><text x="24" y="54">40</text><text x="24" y="94">30</text><text x="24" y="134">20</text><text x="24" y="174">10</text><text x="24" y="214">0</text></g>
+                <polygon fill="url(#a)" points="40,210 40,198 118,170 196,142 274,106 352,102 430,94 508,50 586,10 586,210"/>
+                <polyline fill="none" stroke="#ffc933" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" points="40,198 118,170 196,142 274,106 352,102 430,94 508,50 586,10"/>
+                <circle cx="586" cy="10" r="7" fill="#ffc933"/><text x="574" y="-2" text-anchor="end" style="fill:#fff;font-weight:600">51 on Nov 17</text>
+                <g text-anchor="middle"><text x="40" y="236">Oct 21</text><text x="118" y="236">Oct 24</text><text x="196" y="236">Oct 27</text><text x="274" y="236">Oct 30</text><text x="352" y="236">Nov 5</text><text x="430" y="236">Nov 8</text><text x="508" y="236">Nov 14</text><text x="586" y="236">Nov 17</text></g>
+            </svg>
+        </div>
+
+        <div>
+            <div class="rating"><span class="big">4.8</span><span class="st" aria-label="4.8 out of 5 stars">★★★★<span style="background:linear-gradient(90deg,var(--gold) 80%,var(--dim) 80%);-webkit-background-clip:text;background-clip:text;color:transparent">★</span></span></div>
+            <p class="sub" style="margin-top:8px">Average Google rating across 214 reviews</p>
+            <div class="facts">
+                <div class="fact"><span>Click rate</span><div><b>34.8%</b><span class="up">▲ 3.1%</span></div></div>
+                <div class="fact"><span>Conversion rate</span><div><b>17.0%</b><span class="up">▲ 2.3%</span></div></div>
+                <div class="fact"><span>Requests sent</span><div><b>1,256</b><span class="up">▲ 12.4%</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding-top:24px">
+        <h2>Where reviews come from</h2>
+        <p class="sub">Email is your strongest channel.</p>
+        <div class="split" role="img" aria-label="Email 98, SMS 74, WhatsApp 42">
+            <div style="flex:98;background:var(--ink)">98</div>
+            <div style="flex:74;background:var(--mint)">74</div>
+            <div style="flex:42;background:var(--gold)">42</div>
+        </div>
+        <div class="legend"><span><i style="background:var(--ink)"></i>Email</span><span><i style="background:var(--mint)"></i>SMS</span><span><i style="background:var(--gold)"></i>WhatsApp</span></div>
+    </section>
+
+    <section class="slip" aria-labelledby="rt">
+        <header><h2 id="rt">Latest activity</h2><a href="#">See all reviews</a></header>
+        <div class="row h"><span>Customer</span><span>Channel</span><span>Status</span><span>Rating</span><span>Date</span></div>
+        <div class="row"><div class="who"><span style="background:#4a56d9">EL</span>Emma Lawson</div><div class="ch">Email</div><div class="stt ok">Published</div><div class="stars">★★★★★<b>5.0</b></div><div class="date">Nov 17, 2024</div></div>
+        <div class="row"><div class="who"><span style="background:#0e9f78">MR</span>Marcus Rivera</div><div class="ch">SMS</div><div class="stt wait">Pending</div><div class="stars">★★★★<i>★</i><b>4.0</b></div><div class="date">Nov 16, 2024</div></div>
+        <div class="row"><div class="who"><span style="background:#d9486a">SC</span>Sofia Chen</div><div class="ch">WhatsApp</div><div class="stt ok">Published</div><div class="stars">★★★★★<b>5.0</b></div><div class="date">Nov 15, 2024</div></div>
+        <div class="row"><div class="who"><span style="background:#d98a1e">DJ</span>David Johnson</div><div class="ch">Email</div><div class="stt no">Declined</div><div class="stars">★★★<i>★★</i><b>3.0</b></div><div class="date">Nov 14, 2024</div></div>
+    </section>
+    <div class="foot"></div>
+</div>
+
+<script>
+    // 1,256 requests, ordered by how far each got: 214 reviewed, 227 clicked, 439 opened, 376 unopened
+    (function(){
+        var svg=document.getElementById('field'),cols=44,gap=26,r=8.5,ns='http://www.w3.org/2000/svg',out='';
+        var star='M0-11 3.2-3.5 11 0 3.2 3.5 0 11-3.2 3.5-11 0-3.2-3.5z';
+        for(var i=0;i<1256;i++){
+            var s=i<214?0:i<441?1:i<880?2:3,x=13+(i%cols)*gap,y=13+Math.floor(i/cols)*gap;
+            out+= s===0
+                ? '<path class="d s0" style="--i:'+i+'" transform="translate('+x+' '+y+')" d="'+star+'"/>'
+                : '<circle class="d s'+s+'" style="--i:'+i+'" cx="'+x+'" cy="'+y+'" r="'+(s===3?5:6.5)+'"/>';
+        }
+        svg.innerHTML=out;
+        document.getElementById('stages').addEventListener('mouseover',hl);
+        document.getElementById('stages').addEventListener('focusin',hl);
+        document.getElementById('stages').addEventListener('mouseleave',clr);
+        document.getElementById('stages').addEventListener('focusout',clr);
+        function hl(e){var b=e.target.closest('.stage');if(b)svg.setAttribute('data-hl',b.dataset.s)}
+        function clr(){svg.removeAttribute('data-hl')}
+    })();
+</script>
+</body>
+</html>

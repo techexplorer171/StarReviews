@@ -1,0 +1,448 @@
+.container {
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #f5f7fb;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+    color: #1f2937;
+    font-size: 14px;
+    width: 100%;
+}
+
+.container * {
+    box-sizing: border-box;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.titleInline {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.subtitle {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* ---------- Form controls ---------- */
+.label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.input,
+.textarea,
+.select {
+    width: 100%;
+    padding: 9px 12px;
+    font: inherit;
+    color: #111827;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.textarea {
+    resize: vertical;
+    min-height: 76px;
+    line-height: 1.5;
+}
+
+.select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 32px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+.field {
+    flex: 1;
+    min-width: 0;
+}
+
+.hint {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.hintSmall {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* ---------- Buttons ---------- */
+.btnPrimary,
+.btnOutline,
+.btnDanger {
+    padding: 9px 16px;
+    font: inherit;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.btnPrimary {
+    color: #fff;
+    background: #2563eb;
+    border: 1px solid #2563eb;
+}
+.btnPrimary:hover {
+    background: #1d4ed8;
+}
+
+.btnOutline {
+    color: #111827;
+    background: #fff;
+    border: 1px solid #d1d5db;
+}
+.btnOutline:hover {
+    background: #f9fafb;
+}
+
+.btnDanger {
+    color: #b91c1c;
+    background: #fff;
+    border: 1px solid #f3b4b4;
+}
+.btnDanger:hover {
+    background: #fef2f2;
+}
+
+.btnPrimary:focus-visible,
+.btnOutline:focus-visible,
+.btnDanger:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+/* ---------- Business profile ---------- */
+.profileGrid {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.logoBox {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.logoBox .btnOutline {
+    width: 100%;
+    padding: 6px 8px;
+    font-size: 12px;
+}
+
+.logoCircle {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fde9cf;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 1px #f3d3a8;
+}
+
+.logoEmoji {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.logoText {
+    margin-top: 2px;
+    font-size: 9px;
+    font-weight: 700;
+    color: #7a3e0b;
+}
+
+.fields {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.row {
+    display: flex;
+    gap: 16px;
+}
+
+.fieldFooter {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: -6px;
+}
+
+/* ---------- Google connection ---------- */
+.googleIcon {
+    font-weight: 800;
+    color: #4285f4;
+}
+
+.connectionBox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.connectionInfo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.miniLogo {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fde9cf;
+    font-size: 16px;
+}
+
+.connectionName {
+    font-weight: 700;
+    color: #111827;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.stars {
+    color: #f59e0b;
+    letter-spacing: 1px;
+}
+
+.ratingText {
+    color: #4b5563;
+}
+
+.badgeConnected {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #15803d;
+    background: #dcfce7;
+    border-radius: 999px;
+}
+
+.badgeDot {
+    font-size: 11px;
+}
+
+/* ---------- Email settings ---------- */
+.emailRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.footerRow {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.footerField {
+    flex: 1;
+    min-width: 0;
+}
+
+.footerPreview {
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #6b7280;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+}
+
+.footerPreview a {
+    color: #6b7280;
+    text-decoration: underline;
+}
+
+/* ---------- Billing ---------- */
+.billingHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.cardIcon {
+    font-size: 15px;
+}
+
+.provider {
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+}
+
+.billingBody {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.plan {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.badgeActive {
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #15803d;
+    background: #dcfce7;
+    border-radius: 999px;
+}
+
+.nextPayment {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* ---------- Danger zone ---------- */
+.dangerCard {
+    border-color: #f3d0d0;
+}
+
+.dangerHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.dangerIcon {
+    color: #dc2626;
+}
+
+.dangerBody {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.dangerText {
+    margin: 0;
+    color: #374151;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+    .profileGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .logoBox {
+        max-width: 200px;
+    }
+
+    .row,
+    .footerRow,
+    .fieldFooter,
+    .connectionBox,
+    .billingBody,
+    .dangerBody {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .emailRow {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        flex-wrap: wrap;
+    }
+}

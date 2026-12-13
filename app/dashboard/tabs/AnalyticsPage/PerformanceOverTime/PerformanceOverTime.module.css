@@ -1,0 +1,171 @@
+.card {
+    background-color: #ffffff;
+    border: 1px solid #eef1f6;
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    margin: 10px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.titleGroup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.trendIcon {
+    color: #2563eb;
+    flex-shrink: 0;
+}
+
+.title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #0f172a;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.legendItem {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #475569;
+}
+
+.legendDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+}
+
+.blueDot {
+    background-color: #2563eb;
+}
+
+.purpleDot {
+    background-color: #8b5cf6;
+}
+
+.selectWrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 6px 28px 6px 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #1e293b;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.select:hover {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.select:focus {
+    outline: none;
+    border-color: #94a3b8;
+}
+
+.chevron {
+    position: absolute;
+    right: 9px;
+    color: #64748b;
+    pointer-events: none;
+}
+
+.chartWrapper {
+    position: relative;
+    width: 100%;
+}
+
+.chartSvg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.gridLine {
+    stroke: #edf2f7;
+    stroke-width: 1;
+}
+
+.verticalGridLine {
+    stroke: #f1f5f9;
+    stroke-width: 1;
+}
+
+.axisText {
+    font-size: 11px;
+    fill: #64748b;
+    font-variant-numeric: tabular-nums;
+}
+
+.dot {
+    transition: r 0.12s ease;
+}
+
+.tooltip {
+    position: absolute;
+    transform: translateX(-50%);
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    pointer-events: none;
+    z-index: 10;
+    min-width: 148px;
+}
+
+.tooltipTitle {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.tooltipRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #1e293b;
+    margin-top: 2px;
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[App Name] support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --blue:#2638c4; --ink:#10143a; --sun:#ffc43d; --mist:#e9ecff; --white:#fff; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font:16px/1.55 Figtree,system-ui,sans-serif; color:var(--ink); background:var(--white); }
+        a { color:inherit; text-underline-offset:4px; }
+        h1,h2,h3 { font-family:"Bricolage Grotesque",system-ui,sans-serif; line-height:1.05; }
+        .wrap { width:min(1080px,100% - 40px); margin:0 auto; }
+        :focus-visible { outline:3px solid var(--sun); outline-offset:3px; }
+
+        .top { background:var(--blue); color:#fff; padding-bottom:56px; }
+        nav { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:20px 0 56px; font-weight:600; }
+        h1 { font-size:clamp(2.6rem,8vw,5.6rem); font-weight:800; letter-spacing:-.035em; max-width:12ch; }
+        .lead { font-size:19px; margin-top:18px; max-width:48ch; }
+
+        /* billing cycle: the signature element */
+        .cycle { position:relative; margin-top:52px; }
+        .cycle > input { position:absolute; opacity:0; pointer-events:none; }
+        .track { display:grid; grid-template-columns:repeat(4,1fr); }
+        .track label { cursor:pointer; padding-top:34px; position:relative; border-top:6px solid rgba(255,255,255,.3); font-weight:600; padding-right:10px; }
+        .track label::before { content:""; position:absolute; top:-15px; left:0; width:24px; height:24px; border-radius:50%; background:var(--blue); border:5px solid #fff; }
+        .track label:nth-child(-n+2) { border-top-color:var(--sun); }
+        .track small { display:block; font-weight:400; }
+        .answer { display:none; background:#fff; color:var(--ink); border-radius:4px 28px 28px 28px; padding:28px; margin-top:28px; }
+        .answer h2 { font-size:28px; margin-bottom:8px; }
+        .answer p { max-width:60ch; }
+        .answer a { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; font-weight:600; padding:11px 20px; border-radius:99px; margin-top:18px; }
+        #c1:checked ~ .a1, #c2:checked ~ .a2, #c3:checked ~ .a3, #c4:checked ~ .a4 { display:block; }
+        #c1:checked ~ .track [for=c1]::before, #c2:checked ~ .track [for=c2]::before, #c3:checked ~ .track [for=c3]::before, #c4:checked ~ .track [for=c4]::before { background:var(--sun); border-color:var(--sun); transform:scale(1.3); }
+        #c1:focus-visible ~ .track [for=c1], #c2:focus-visible ~ .track [for=c2], #c3:focus-visible ~ .track [for=c3], #c4:focus-visible ~ .track [for=c4] { outline:3px solid var(--sun); }
+
+        section { padding:72px 0 0; }
+        h2.title { font-size:clamp(2rem,4vw,2.8rem); margin-bottom:24px; }
+        .search { width:100%; font:inherit; font-size:20px; padding:18px 26px; border:3px solid var(--ink); border-radius:99px; }
+        .dir a { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:20px; padding:22px 16px; border-bottom:2px solid var(--mist); text-decoration:none; align-items:baseline; }
+        .dir a:hover { background:var(--sun); }
+        .dir h3 { font-size:clamp(1.4rem,3vw,2rem); font-weight:500; }
+        .split { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+        details { border-bottom:2px solid var(--mist); padding:16px 0; }
+        summary { cursor:pointer; font-weight:600; }
+        details p { margin-top:8px; }
+        .human { background:var(--mist); border-radius:28px 28px 4px 28px; padding:32px; }
+        .human h2 { font-size:32px; margin-bottom:12px; }
+        .human a { display:block; font-weight:600; margin-top:14px; }
+        footer { background:var(--ink); color:#fff; margin-top:80px; padding:30px 0; }
+        footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+
+        @media (max-width:700px) {
+            .split, .dir a { grid-template-columns:1fr; gap:10px; }
+            .split { gap:36px; }
+            .track { grid-template-columns:1fr 1fr; row-gap:24px; }
+        }
+
+        /* v5: compact header and longer page */
+        nav { justify-content:flex-start; gap:12px 24px; padding:18px 0; border-bottom:2px solid var(--mist); font-size:15px; }
+        nav span { margin-right:auto; }
+        .intro { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:48px; padding-top:44px; align-items:center; }
+        .intro h1 { font-size:clamp(2rem,4vw,3rem); max-width:none; margin-bottom:20px; }
+        .try { margin:10px 0 0 26px; }
+        .pass { border:3px solid var(--ink); border-radius:20px; background:var(--sun); padding:8px 22px; }
+        .pass div { display:flex; justify-content:space-between; gap:12px; padding:10px 0; }
+        .pass div + div { border-top:2px dashed var(--ink); }
+        .pass dd { font-weight:600; }
+        :focus-visible { outline-color:var(--blue); }
+        .cycle { margin-top:20px; }
+        .track label { border-top-color:var(--mist); }
+        .track label:nth-child(-n+2) { border-top-color:var(--blue); }
+        .track label::before { background:#fff; border-color:var(--blue); }
+        .answer { background:var(--mist); }
+        .answer h2 { font-size:26px; }
+        .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; list-style-position:inside; font:800 28px "Bricolage Grotesque",sans-serif; color:var(--blue); }
+        .steps li { border-top:4px solid var(--ink); padding-top:12px; }
+        .steps a, .steps p { display:block; font:400 16px/1.5 Figtree,sans-serif; color:var(--ink); margin-top:8px; }
+        .steps a { font-weight:600; }
+        .scroll { overflow-x:auto; }
+        table { width:100%; min-width:520px; border-collapse:collapse; text-align:left; }
+        th, td { padding:14px; border-bottom:2px solid var(--mist); }
+        tr > :nth-child(3) { background:var(--mist); }
+        .list { list-style:none; }
+        .list li { display:flex; justify-content:space-between; gap:12px; padding:14px 0; border-bottom:2px solid var(--mist); }
+        .tag { font-size:14px; background:var(--mist); border-radius:99px; padding:2px 12px; white-space:nowrap; }
+        .tag.open { background:var(--sun); }
+        form { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+        form label { font-weight:600; }
+        form input, select, textarea { display:block; width:100%; font:inherit; font-weight:400; padding:12px; margin-top:6px; border:2px solid var(--ink); border-radius:10px; background:#fff; }
+        .full { grid-column:1/-1; }
+        button { justify-self:start; font:600 16px Figtree,sans-serif; background:var(--blue); color:#fff; border:0; border-radius:99px; padding:13px 28px; cursor:pointer; }
+        @media (max-width:800px) { .intro, form { grid-template-columns:minmax(0,1fr); gap:24px; } .steps { grid-template-columns:1fr 1fr; } }
+        @media (max-width:700px) { .split { grid-template-columns:minmax(0,1fr); } }
+        @media (max-width:500px) { .steps { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+
+<header class="wrap">
+    <nav><span>[App Name] support</span><a href="#billing">Billing</a><a href="#requests">My requests</a><a href="#contact">Contact</a><a href="#">Back to dashboard</a></nav>
+    <div class="intro">
+        <div>
+            <h1>How can we help, [First Name]?</h1>
+            <input class="search" type="search" placeholder="Describe the problem" aria-label="Search help">
+            <p class="try">Try <a href="#">failed payment</a>, <a href="#">add a seat</a> or <a href="#">export data</a></p>
+        </div>
+        <dl class="pass">
+            <div><dt>Plan</dt><dd>[Plan Name]</dd></div>
+            <div><dt>Renews</dt><dd>[Date]</dd></div>
+            <div><dt>Seats</dt><dd>[16] of [25]</dd></div>
+            <div><dt>Service</dt><dd>All working</dd></div>
+        </dl>
+    </div>
+</header>
+
+<main class="wrap">
+    <section class="dir">
+        <h2 class="title">What is going on?</h2>
+        <a href="#"><h3>I can't get in</h3><span>Passwords, two-factor codes, locked accounts</span></a>
+        <a href="#"><h3>My team</h3><span>Invites, roles, seats, removing people</span></a>
+        <a href="#"><h3>Something broke</h3><span>Error messages, slow loading, sync problems</span></a>
+        <a href="#"><h3>My data</h3><span>Import, export, privacy, deletion</span></a>
+        <a href="#"><h3>Connecting tools</h3><span>Integrations, API keys, webhooks</span></a>
+    </section>
+
+    <section id="billing">
+        <h2 class="title">Your billing month</h2>
+        <div class="cycle">
+            <input type="radio" name="c" id="c1"><input type="radio" name="c" id="c2" checked><input type="radio" name="c" id="c3"><input type="radio" name="c" id="c4">
+            <div class="track">
+                <label for="c1">Last payment<small>[Date]</small></label>
+                <label for="c2">Today<small>[Days] days left</small></label>
+                <label for="c3">Reminder<small>[Date]</small></label>
+                <label for="c4">Renewal<small>[Date]</small></label>
+            </div>
+            <div class="answer a1"><h2>You paid [€Amount]</h2><p>Your invoice is ready. If the charge looks wrong or appears twice, tell us and include the invoice number.</p><a href="#">Download invoice</a></div>
+            <div class="answer a2"><h2>Change things now</h2><p>Add seats, switch plans or update your card. [Explain how price differences are calculated mid-cycle.]</p><a href="#">Manage plan</a></div>
+            <div class="answer a3"><h2>We email you before charging</h2><p>The reminder goes to [Billing email] [number] days ahead, with the amount and date.</p><a href="#">Change billing email</a></div>
+            <div class="answer a4"><h2>Your plan renews</h2><p>We charge the card ending [0000]. To stop the renewal, cancel before [Date and time]. [Explain access after cancelling.]</p><a href="#">Cancel renewal</a></div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">New here? Start in this order</h2>
+        <ol class="steps">
+            <li><a href="#">Set up your workspace</a><p>Name it, pick a time zone and add your logo.</p></li>
+            <li><a href="#">Invite your team</a><p>Send invites and choose who can see billing.</p></li>
+            <li><a href="#">Bring in your data</a><p>Import a CSV file or connect a tool.</p></li>
+            <li><a href="#">Create your first [Project]</a><p>Start from a template or from scratch.</p></li>
+        </ol>
+    </section>
+
+    <section>
+        <h2 class="title">Which plan has what</h2>
+        <div class="scroll"><table>
+            <tr><td></td><th>[Free]</th><th>[Pro]</th><th>[Business]</th></tr>
+            <tr><th>Price per month</th><td>[€0]</td><td>[€00]</td><td>[€00]</td></tr>
+            <tr><th>Seats</th><td>[1]</td><td>[25]</td><td>[Unlimited]</td></tr>
+            <tr><th>Storage</th><td>[1 GB]</td><td>[100 GB]</td><td>[1 TB]</td></tr>
+            <tr><th>Support</th><td>Email</td><td>Email and chat</td><td>Priority</td></tr>
+        </table></div>
+    </section>
+
+    <section id="requests" class="split">
+        <div>
+            <h2 class="title">Your requests</h2>
+            <ul class="list">
+                <li><a href="#">[Charged twice]</a><span class="tag open">Waiting for us</span></li>
+                <li><a href="#">[Cannot invite a colleague]</a><span class="tag">Waiting for you</span></li>
+                <li><a href="#">[Export not working]</a><span class="tag">Solved</span></li>
+            </ul>
+        </div>
+        <div>
+            <h2 class="title">Recent changes</h2>
+            <ul class="list">
+                <li><a href="#">[New export format]</a><span>[Date]</span></li>
+                <li><a href="#">[Faster search]</a><span>[Date]</span></li>
+                <li><a href="#">[Fixed login loop]</a><span>[Date]</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="split">
+        <div>
+            <h2 class="title">Asked a lot</h2>
+            <details><summary>Why did my payment fail?</summary><p>[Common reasons, retry dates and how to fix it.]</p></details>
+            <details><summary>Can I pause instead of cancelling?</summary><p>[Pause options, if you offer them.]</p></details>
+            <details><summary>Do you give refunds?</summary><p>[Refund policy and how to ask.]</p></details>
+        </div>
+        <div class="human">
+            <h2>Talk to a person</h2>
+            <p>[Support hours]. We usually reply within [response time].</p>
+            <a href="#">Start a chat</a>
+            <a href="mailto:support@example.com">support@example.com</a>
+            <a href="#">Check service status</a>
+        </div>
+    </section>
+    <section id="contact">
+        <h2 class="title">Write to us</h2>
+        <form onsubmit="event.preventDefault(); alert('Demo only: nothing was sent.')">
+            <label>Email<input type="email" required></label>
+            <label>About<select><option>Billing</option><option>Bug</option><option>Account</option><option>Other</option></select></label>
+            <label class="full">What happened?<textarea rows="5" required></textarea></label>
+            <button>Send message</button>
+        </form>
+    </section>
+</main>
+
+<footer><div class="wrap"><span>© [Year] [Company Name]</span><span><a href="#">Terms</a> &nbsp; <a href="#">Privacy</a></span></div></footer>
+
+</body>
+</html>

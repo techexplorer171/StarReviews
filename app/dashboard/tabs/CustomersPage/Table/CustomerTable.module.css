@@ -1,13 +1,4 @@
-/* =========================================================
-   CustomerTable
-   Responds to ITS OWN width (container queries), so it works
-   in a full page, a sidebar layout, a modal, a phone, anything.
 
-   Layouts
-   - wide   (>= 880px): classic table with header row
-   - medium (520–879px): two-line rows, header hidden
-   - narrow (< 520px):  stacked cards with small labels
-   ========================================================= */
 
 .root {
   --ct-navy: #0e1033;
@@ -23,17 +14,70 @@
 
   container-type: inline-size;
   container-name: customer-table;
-  width: 100%;
+
   min-width: 0;
+  padding: 10px;
+
   color: var(--ct-navy);
   font-family: inherit;
-}
-
-.root *,
-.root *::before,
-.root *::after {
   box-sizing: border-box;
 }
+
+
+.card,
+.toolbar,
+.heading,
+.title,
+.subtitle,
+.controls,
+.search,
+.filter,
+.fieldIcon,
+.chevron,
+.input,
+.select,
+.table,
+.row,
+.headerRow,
+.cCustomer,
+.cContact,
+.cReview,
+.cStatus,
+.cActivity,
+.cMenu,
+.customer,
+.avatar,
+.customerText,
+.name,
+.since,
+.contact,
+.email,
+.phone,
+.cell,
+.stars,
+.reviewText,
+.activity,
+.badge,
+.badgeIcon,
+.badge_reviewer,
+.badge_new,
+.badge_not_contacted,
+.menuBtn,
+.menuIcon,
+.empty,
+.footer,
+.showing,
+.pager,
+.pageNumbers,
+.pageSummary,
+.pageBtn,
+.pageIcon,
+.pageBtnActive,
+.gap,
+.srOnly {
+  box-sizing: border-box;
+}
+
 
 .card {
   background: var(--ct-surface);
@@ -43,7 +87,7 @@
 }
 
 .srOnly {
-  position: absolute !important;
+  position: absolute;
   width: 1px;
   height: 1px;
   padding: 0;
@@ -73,7 +117,7 @@
 .title {
   margin: 0;
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
@@ -228,7 +272,7 @@
 
 .name {
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.3;
   overflow: hidden;
@@ -303,19 +347,12 @@
   flex: none;
 }
 
-.badge_reviewer { background: #d6ecd4; color: #2f9a42; }
-.badge_reviewer { --_text: #1f7a2e; }
+.badge_reviewer { background: #d6ecd4; color: #1f7a2e; }
 .badge_new { background: #bcd1f7; color: #1d5fd6; }
 .badge_not_contacted {
   background: #ffd9a3;
   color: #d4570a;
   padding-inline: 0.9rem;
-}
-
-/* badge text slightly darker than the icon for contrast */
-.badge_reviewer,
-.badge_new {
-  /* icon uses currentColor; text keeps the same hue via filter-free approach */
 }
 
 .menuBtn {
@@ -330,7 +367,8 @@
   cursor: pointer;
 }
 
-.menuBtn svg {
+/* Was `.menuBtn svg` - now a local class, see TSX change */
+.menuIcon {
   width: 1.4rem;
   height: 1.4rem;
   fill: currentColor;
@@ -400,7 +438,8 @@
   cursor: pointer;
 }
 
-.pageBtn svg {
+/* Was `.pageBtn svg` - now a local class, see TSX change */
+.pageIcon {
   width: 1.1rem;
   height: 1.1rem;
   fill: none;
@@ -437,7 +476,7 @@
 }
 
 /* =========================================================
-   MEDIUM: 520px – 879px  (two-line rows, header hidden)
+   MEDIUM: 520px – 879px
    ========================================================= */
 @container customer-table (max-width: 879px) {
   .headerRow {
@@ -466,7 +505,7 @@
 }
 
 /* =========================================================
-   NARROW: < 520px  (stacked cards with labels)
+   NARROW: < 520px
    ========================================================= */
 @container customer-table (max-width: 519px) {
   .toolbar { padding: 1rem; gap: 0.9rem; }
@@ -514,7 +553,6 @@
   .pageSummary { display: inline; }
 }
 
-/* Very small containers (e.g. 320px phones) */
 @container customer-table (max-width: 340px) {
   .avatar { width: 2.4rem; height: 2.4rem; font-size: 0.9rem; }
   .row { padding: 0.9rem 0.8rem; }

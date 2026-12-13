@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Help &amp; Support | Star Reviews</title>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root{color-scheme:light;--text:#101114;--muted:#5d616b;--line:#e6e7ea;--soft:#f7f7f8;--accent:#2447e5;--star:#f5a800}
+        *{box-sizing:border-box;margin:0;padding:0}
+        html{scroll-behavior:smooth}
+        body{font:400 16px/1.65 'Schibsted Grotesk',system-ui,sans-serif;background:#fff;color:var(--text);-webkit-font-smoothing:antialiased}
+        a{color:var(--accent);font-weight:500;text-underline-offset:4px}
+        :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+        .wrap{width:min(1080px,100% - 48px);margin-inline:auto}
+        h1,h2,h3{line-height:1.2;font-weight:600;letter-spacing:-.02em}
+        h2{font-size:1.6rem;margin-bottom:20px}
+
+        header{padding:88px 0 56px;text-align:center}
+        h1{font-size:clamp(2.5rem,7vw,4.25rem);line-height:1.05;letter-spacing:-.045em}
+        header p{color:var(--muted);font-size:1.2rem;margin-top:14px}
+        .search{display:flex;align-items:center;gap:12px;max-width:640px;margin:36px auto 0;padding:7px 7px 7px 20px;border:1px solid #cfd1d7;border-radius:14px;box-shadow:0 1px 2px #1011140d,0 12px 32px -12px #1011141f}
+        .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px #2447e51f}
+        .search svg{flex:none;color:var(--muted)}
+        .search input{flex:1;min-width:0;border:0;outline:0;font:inherit;color:inherit;background:transparent}
+        .btn{display:inline-block;border:0;border-radius:9px;padding:11px 22px;background:var(--text);color:#fff;font:500 .98rem 'Schibsted Grotesk',system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+        .btn:hover{background:var(--accent)}
+        .popular{margin-top:18px;font-size:.9rem;color:var(--muted)}
+        .popular a{color:var(--text);margin-left:14px;display:inline-block;text-decoration:underline;text-decoration-color:#c5c7ce}
+
+        .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+        .card{border:1px solid var(--line);border-radius:14px;background:#fff}
+        .card:hover,.card[open]{border-color:var(--text)}
+        .card summary{display:block;padding:24px;cursor:pointer;list-style:none;border-radius:14px}
+        summary::-webkit-details-marker{display:none}
+        .icon{display:block;height:24px;margin-bottom:28px;color:var(--accent)}
+        .card h3{font-size:1.1rem}
+        .hint{display:block;margin-top:6px;color:var(--muted);font-size:.9rem}
+        .card[open] .hint .show,.card:not([open]) .hint .hide{display:none}
+        .card .body{margin:0 24px;padding:18px 0 24px;border-top:1px solid var(--line);font-size:.95rem}
+        .body{color:var(--muted)}
+        .body ol,.body ul{padding-left:20px}
+        .body li{margin-bottom:7px}
+        .body p+p,.body p+ul,.body ul+p,.body ol+p{margin-top:12px}
+        .body strong{color:var(--text);font-weight:600}
+
+        main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:64px;align-items:start;padding:88px 0 112px}
+        .faq{border-top:1px solid var(--text)}
+        .faq details{border-bottom:1px solid var(--line)}
+        .faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;list-style:none;font-weight:500;font-size:1.08rem}
+        .faq summary:hover{color:var(--accent)}
+        .faq summary::after{content:'+';font-size:1.6rem;font-weight:400;line-height:1;color:var(--muted);transition:transform .2s}
+        .faq details[open] summary::after{transform:rotate(45deg)}
+        .faq .body{padding-bottom:26px;max-width:64ch}
+
+        .track{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;margin:16px 0;padding:20px 8px;background:var(--soft);border-radius:12px;text-align:center}
+        .body .track{padding-left:8px}
+        .track li{position:relative;font-size:.82rem;line-height:1.45;margin:0;padding:0 4px}
+        .track li::before{content:'✓';display:grid;place-items:center;width:28px;height:28px;margin:0 auto 8px;border-radius:50%;background:var(--accent);color:#fff;position:relative;z-index:1}
+        .track li+li::after{content:'';position:absolute;top:13px;right:50%;width:100%;height:2px;background:var(--accent)}
+        .track strong{display:block;font-size:.95rem}
+
+        .contact{position:sticky;top:24px;border:1px solid var(--line);border-radius:14px;padding:28px;background:var(--soft)}
+        .contact::before{content:'★';display:block;color:var(--star);font-size:1.8rem;line-height:1;margin-bottom:18px}
+        .contact h2{margin-bottom:4px}
+        .contact p{color:var(--muted)}
+        .contact .btn{display:block;margin:22px 0 14px}
+        .contact .mail{display:block;text-align:center;color:var(--text);font-size:.95rem;overflow-wrap:anywhere}
+        .contact .tips{border-top:1px solid var(--line);margin-top:22px;padding-top:18px;font-size:.88rem}
+
+        @media (max-width:840px){
+            header{padding:56px 0 40px}
+            .quick,main{grid-template-columns:1fr}
+            main{gap:48px;padding:56px 0 72px}
+            .icon{margin-bottom:16px}
+            .contact{position:static}
+        }
+        @media (max-width:480px){
+            .search{padding-left:14px;gap:8px}
+            .search svg{display:none}
+            .search .btn{padding-inline:14px}
+        }
+        @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="wrap">
+        <h1>Help &amp; Support</h1>
+        <p>We’re here to help</p>
+        <!-- Point action at your article search route -->
+        <form class="search" action="/help/search" method="get" role="search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input type="search" name="q" placeholder="Search help articles..." aria-label="Search help articles">
+            <button class="btn">Search</button>
+        </form>
+        <nav class="popular" aria-label="Popular topics">Popular:
+            <a href="#faq-first">First request</a>
+            <a href="#faq-tracking">Tracking</a>
+            <a href="#faq-cancel">Cancel Pro</a>
+        </nav>
+    </div>
+</header>
+
+<section class="wrap quick" aria-label="Quick help">
+    <details class="card" name="quick">
+        <summary>
+            <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 6 6l1-1"/></svg></span>
+            <h3>How to connect Google?</h3>
+            <span class="hint"><span class="show">Show steps</span><span class="hide">Hide steps</span></span>
+        </summary>
+        <div class="body">
+            <ol>
+                <li>Open <strong>Settings</strong>, then <strong>Integrations</strong>.</li>
+                <li>Select <strong>Connect Google</strong>.</li>
+                <li>Sign in with the account that manages your Business Profile.</li>
+                <li>Approve access and choose your business location.</li>
+            </ol>
+            <p>Location missing? Check that you signed in as an owner or manager of that profile.</p>
+        </div>
+    </details>
+
+    <details class="card" name="quick">
+        <summary>
+            <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg></span>
+            <h3>Why is my email not sending?</h3>
+            <span class="hint"><span class="show">Show fixes</span><span class="hide">Hide fixes</span></span>
+        </summary>
+        <div class="body">
+            <ul>
+                <li>Check the recipient’s address for typos.</li>
+                <li>Reconnect your sending account if its access has expired.</li>
+                <li>Check whether you’ve reached your plan’s sending limit.</li>
+                <li>If it sent but didn’t arrive, ask the customer to check spam.</li>
+            </ul>
+            <p>Still failing? Send us the time you tried and any error message.</p>
+        </div>
+    </details>
+
+    <details class="card" name="quick">
+        <summary>
+            <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg></span>
+            <h3>How to upgrade to Pro?</h3>
+            <span class="hint"><span class="show">Show steps</span><span class="hide">Hide steps</span></span>
+        </summary>
+        <div class="body">
+            <ol>
+                <li>Open <strong>Settings</strong>, then <strong>Billing</strong>.</li>
+                <li>Select <strong>Upgrade to Pro</strong>.</li>
+                <li>Check the price and billing period.</li>
+                <li>Enter your payment details and confirm.</li>
+            </ol>
+        </div>
+    </details>
+</section>
+
+<main class="wrap">
+    <section aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <div class="faq">
+            <details id="faq-first" open>
+                <summary>How do I send my first review request?</summary>
+                <div class="body">
+                    <ol>
+                        <li>Connect your Google Business Profile.</li>
+                        <li>Select <strong>New request</strong>.</li>
+                        <li>Add your customer’s name and email.</li>
+                        <li>Preview the message, then select <strong>Send request</strong>.</li>
+                    </ol>
+                    <p>Tip: send it soon after the visit or purchase, while the experience is fresh.</p>
+                </div>
+            </details>
+
+            <details id="faq-tracking">
+                <summary>How does tracking work? Opened / Clicked</summary>
+                <div class="body">
+                    <p>Each request shows how far it has got.</p>
+                    <ol class="track">
+                        <li><strong>Sent</strong>The email left our system</li>
+                        <li><strong>Opened</strong>The email was loaded</li>
+                        <li><strong>Clicked</strong>The review link was selected</li>
+                    </ol>
+                    <p>Opens are an estimate. Some email apps block tracking images or load them automatically. Security scanners can also trigger clicks.</p>
+                    <p><strong>Clicked</strong> doesn’t mean a review was posted.</p>
+                </div>
+            </details>
+
+            <details id="faq-google">
+                <summary>Is this allowed by Google?</summary>
+                <div class="body">
+                    <p>Yes, you may ask customers for reviews of a genuine experience, as long as you follow Google’s rules:</p>
+                    <ul>
+                        <li>Don’t offer payment, discounts or gifts for reviews.</li>
+                        <li>Don’t ask only your happy customers.</li>
+                        <li>Don’t ask for a particular rating or tell people what to write.</li>
+                        <li>Don’t ask customers to name a staff member.</li>
+                    </ul>
+                    <p><a href="https://support.google.com/business/answer/3474122">Read Google’s advice on getting reviews</a></p>
+                </div>
+            </details>
+
+            <details id="faq-cancel">
+                <summary>How do I cancel Pro?</summary>
+                <div class="body">
+                    <p>Go to <strong>Settings</strong>, then <strong>Billing</strong>, and select <strong>Cancel Pro</strong>. Confirm to finish.</p>
+                    <p>You keep Pro features until the end of the period you’ve paid for. After that, your account moves to the free plan.</p>
+                </div>
+            </details>
+
+            <details id="faq-gdpr">
+                <summary>Is my data GDPR compliant?</summary>
+                <div class="body">
+                    <p>We’re designed to handle personal data in line with GDPR. We use customer details to send and track your review requests.</p>
+                    <p>You’re responsible for having a lawful basis to contact each customer. To access, export or delete data, email <a href="mailto:support@star-reviews.com?subject=Data%20request">support@star-reviews.com</a>.</p>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <aside class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Still stuck?</h2>
+        <p>Email us, replies within 24h</p>
+        <a class="btn" href="mailto:support@star-reviews.com?subject=Help%20with%20Star%20Reviews">Email Support</a>
+        <a class="mail" href="mailto:support@star-reviews.com">support@star-reviews.com</a>
+        <p class="tips">To help us solve it faster, include your account email, what you were trying to do and a screenshot of any error.</p>
+    </aside>
+</main>
+
+</body>
+</html>
